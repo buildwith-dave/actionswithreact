@@ -14,4 +14,19 @@ jobs:
               run: npm ci
             - name: Test Project
               run: npm run test
+    deploy:
+        runs-on: ubuntu-22.04
+        steps:
+            - name: Get Code
+              uses: actions/checkout@v7
+            - name: Install NodeJS
+              uses: actions/setup-node@v7
+              with:
+                node-version: 22
+            - name: Install Project Dependencies
+              run: npm ci
+            - name: Build the project
+              run: npm run build
+            - name: Deploy
+              run: echo "Deploying .... "
             

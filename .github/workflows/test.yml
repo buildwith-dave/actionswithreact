@@ -15,6 +15,7 @@ jobs:
             - name: Test Project
               run: npm run test
     deploy:
+        needs: test
         runs-on: ubuntu-22.04
         steps:
             - name: Get Code
